@@ -39,5 +39,18 @@ Name   | Type  | Description
 
 ```
 {
+  "backend": "gcc",
+  "options": {},
+  "files": {
+    "main.c": {
+      "data": "#include<stdio.h>\nint main() {\n  printf("test\\n");\n  return 0;\n}\n"
+    }
+  },
+  "compile": {
+    "argv": ["gcc", "-O3", "main.c"]
+  },
+  "run": {
+    "argv": ["./a.out"]
+  }
 }
 ```
