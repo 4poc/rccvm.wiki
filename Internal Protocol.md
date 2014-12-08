@@ -1,6 +1,8 @@
+The qemu guest exposes a protocol that is used internally as an interface to execute code within the vm.
+
 ## POST /execute
 
-Compiles and runs code in the vm.
+Compiles and runs code in the vm. The request blocks until the run completes.
 
 ### JSON Request Fields
 
@@ -32,3 +34,10 @@ Name   | Type  | Description
 ------ | ----- | ---------------------------------------------------------
 `env`  | hash  | Environment variables to set.
 `argv` | array | Command and arguments.
+
+### Example Request
+
+```
+{
+}
+```
