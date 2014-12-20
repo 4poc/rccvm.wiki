@@ -1,4 +1,4 @@
-## POST /task
+## `POST /task`
 
 Adds a execution task to the queue, it returns immediatly with a task ID that then can be polled to receive the result. Alternativly `POST /execute` (config option `bypass_task_queue` must be set true) accepts the same request data but executes and returns the result directly.
 
@@ -57,7 +57,7 @@ Name   | Type  | Description
 
 For the response object see `GET /task/{Id}`
 
-## GET /task/{Id}
+## `GET /task/{Id}`
 
 Queries task information should be polled to receive the execution response.
 
@@ -83,7 +83,7 @@ Name      |          | Type   | Description
           | `stderr` | string | STDERR pipe output.
           | `stdout` | string | STDOUT pipe output.
 
-## GET /backends
+## `GET /backends`
 
 Returns a list of all available backends with name and description.
 
