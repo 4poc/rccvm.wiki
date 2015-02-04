@@ -13,9 +13,9 @@ Will execute commands and return their response.
     * as a different non-privileged user
     * with the working directory changed to temp
     * with the specified environment variables merged
-* respond with the collected stderr/stdout and return code
+* respond with the collected stderr/stdout and return codes
 
-If the client or something else terminates the HTTP connection spawned commands will be forcibly stopped.
+If the client or something else terminates the HTTP connection, spawned commands will be forcibly stopped.
 
 ### Request Object
 
@@ -52,6 +52,8 @@ output.stderr | OutputObject | | The stderr output of the interactive command.
 Execute a command within the session and return its response. If possible it tries to omit the prompt.
 
 ## `POST /session/delete`
+
+Closes a session.
 
 ## InputObject
 
