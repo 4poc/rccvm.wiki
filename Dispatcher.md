@@ -1,6 +1,7 @@
 (planning document)
 
-The dispatcher runs as a HTTP service within the qemu vm, its a generic backend to run programs and receiving their responses through a REST interface. The dispatcher in general is blocking requests until the response is available so make sure to setup timeouts carefully.
+The dispatcher runs as a HTTP service within the qemu vm, its a generic backend to run programs and receiving their responses through a REST interface. The dispatcher is blocking requests until the response is available so make sure to setup timeouts carefully.
+Requests and responses are JSON encoded objects. It will return either a 200 response or 500 if an error occurred, in which case a JSON with the error description will be included.
 
 ## `POST /execute`
 
@@ -16,20 +17,41 @@ Will execute commands and return their response.
 
 If the client or something else terminates the HTTP connection spawned commands will be forcibly stopped.
 
-### Request
+### Request Object
 
 Property | Type | Default | Description
 ---- | ---- | ---- | ----
 `command` | mixed | | Specify a `string` that is executed as a shell command or a `array` of such shell commands that are executed in order.
-`environ` | object | | Environment variables to execute with.
+`env` | object | | Environment variables to execute with.
 `output.join` | boolean | true | Joins the output (stdout/stderr/retcode) of all executed commands together, any return code unlike 0 will take precedence.
 `output.type` | string | "plaintext" | Specify encoding used in the OutputObjects.
 `files` | object | | Object of filename, input object pairs that are written before execution. Filenames are relative to the temporary directory.
 
-## `GET /session`
-## `GET /session/{sessionId}`
-## `POST /session/{sessionId}`
-## `DELETE /session/{sessionId}`
+## `POST /session/new`
+
+Creates a new interactive session, it returns a sessionId and the "initial prompt" output.
+
+### Request Object
+
+Property | Type | Default | Description
+---- | ---- | ---- | ----
+`command` | string | | Specify a shell command that starts a interactive prompt.
+`env` | object | | Environment variables to execute with.
+`output.type` | string | "plaintext" | Specify encoding used in the OutputObjects.
+
+### Response Object
+
+Property | Type | Default | Description
+---- | ---- | ---- | ----
+sessionId | string | | Session identifier used to control the session.
+output.stdout | OutputObject | | The stdout output of the interactive command.
+output.stderr | OutputObject | | The stderr output of the interactive command.
+
+## `POST /session/execute`
+
+Execute a command within the session and return its response. If possible it tries to omit the prompt.
+
+## `POST /session/delete`
 
 ## InputObject
 
