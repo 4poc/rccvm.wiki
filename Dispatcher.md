@@ -27,6 +27,13 @@ Property | Type | Default | Description
 `output.type` | string | "plaintext" | Specify encoding used in the OutputObjects.
 `files` | object | | Object of filename, input object pairs that are written before execution. Filenames are relative to the temporary directory.
 
+### Response Object
+
+Property | Type | Default | Description
+---- | ---- | ---- | ----
+`output` | mixed | | Either `array` or `object` depends on `output.join` in the response.
+
+
 ## `POST /session/new`
 
 Creates a new interactive session, it returns a sessionId and the "initial prompt" output.
